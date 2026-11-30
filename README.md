@@ -13,8 +13,8 @@
 
 | Recurso | Enlace |
 |---|---|
-| Sistema desplegado | A completar |
-| Documentación de la API | `/docs` |
+| Sistema desplegado | https://sistemagym-mu.vercel.app/ |
+| Documentación de la API | https://trabajo-final-integrador-q2nv.onrender.com/docs |
 | Informe final (PDF) | [informe/](./informe/) |
 | Video de presentación | A completar |
 | Guía de despliegue | [docs/despliegue.md](./docs/despliegue.md) |
