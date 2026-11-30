@@ -1,6 +1,6 @@
 {
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://URL-DEL-BACKEND/:path*" },
+    { "source": "/api/:path*", "destination": "https://trabajo-final-integrador-q2nv.onrender.com/:path*" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
