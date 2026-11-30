@@ -91,6 +91,6 @@ El archivo `frontend/vercel.json` define dos reglas: la primera reenvía al back
 
 | Componente | Dirección |
 |---|---|
-| Frontend (Vercel) | A completar |
-| Backend (Render) | A completar |
-| Documentación de la API | A completar (dirección del backend seguida de `/docs`) |
+| Frontend (Vercel) | https://sistemagym-mu.vercel.app/ |
+| Backend (Render) | https://trabajo-final-integrador-q2nv.onrender.com |
+| Documentación de la API | https://trabajo-final-integrador-q2nv.onrender.com/docs |
