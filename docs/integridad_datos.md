@@ -16,6 +16,7 @@ La aplicación valida los datos primero, para dar mensajes claros al usuario. La
 | Pagos con monto válido | `CHECK (monto > 0)` | `pagos.monto` |
 | RN08, RN27 — método de pago válido y sin datos de tarjeta | `CHECK` (`efectivo`, `transferencia`, `debito`, `credito`); no existen columnas para datos de tarjeta | `pagos.metodo_pago` |
 | Relación 1 a 1 entre alumno y ficha de salud | `UNIQUE` + `FK` | `ficha_salud.alumno_id` |
+| Motivo de asistencia entre las opciones permitidas | `CHECK` (`bajar_de_peso`, `ganar_masa_muscular`, `salud_general`, `recomendacion_medica`, `rehabilitacion`, `competicion`, `otro`) | `ficha_salud.motivo_asistencia` |
 | RN25 — una meta por alumno, entre 1 y 7 asistencias | `UNIQUE` + `CHECK (BETWEEN 1 AND 7)` | `metas_alumno` |
 | RN22 — tipos de rutina permitidos | `CHECK` (`calentamiento`, `movilidad`, `vuelta_a_la_calma`) | `rutinas.tipo` |
 | RN21, RN24 — una sugerencia pendiente no tiene entrenador ni fecha; una aprobada o rechazada tiene ambos | `CHECK chk_validacion_coherente` + `FK` a `entrenadores` | `rutinas_asignadas` |
@@ -52,3 +53,9 @@ Estas operaciones modifican varias tablas y deben ejecutarse dentro de una **tra
 | Registrar ingreso en plan por clases | Insertar la asistencia con su `inscripcion_id` + descontar una clase de `clases_restantes` |
 | Registrar un pago | Insertar el pago + actualizar `fecha_vencimiento`, `clases_restantes` y `estado` de la inscripción |
 | Aprobar o rechazar una sugerencia | Actualizar `estado`, `entrenador_id` y `fecha_validacion` en un solo UPDATE (lo exige `chk_validacion_coherente`) |
+
+## 4. Operaciones simultáneas
+
+El sistema no usa bloqueos de registros. Cada solicitud se procesa en su propia transacción, pero si dos solicitudes sobre el mismo dato llegan en el mismo instante, ambas leen el valor original antes de que alguna lo modifique. Por ejemplo, dos ingresos simultáneos del mismo alumno podrían registrarse ambos y descontar una sola clase, aunque RN12 los rechaza cuando se registran uno después del otro.
+
+En el uso normal esto no ocurre: el ingreso se registra de a uno desde el mostrador y el botón se deshabilita mientras se procesa. El bloqueo de los registros involucrados queda como mejora futura, descrita en [funcionalidades futuras y escalabilidad](./escalabilidad_y_funcionalidades_futuras.md).
