@@ -1,3 +1,4 @@
+import { MOTIVOS_ASISTENCIA } from '../types/ficha'
 import { NOMBRES_TIPO } from '../types/rutinas'
 import type { Sugerencia } from '../types/sugerencias'
 
@@ -35,6 +36,10 @@ export default function TablaSugerencias({ sugerencias, alAprobar, alRechazar }:
                 Problemas cardíacos: {s.problemas_cardiacos ? 'sí' : 'no'}
                 <br />
                 <span className="text-gris-calido">Lesiones: {s.lesiones ?? '—'}</span>
+                <br />
+                <span className="text-gris-calido">
+                  Motivo de asistencia: {MOTIVOS_ASISTENCIA.find((m) => m.valor === s.motivo_asistencia)?.texto ?? '—'}
+                </span>
               </td>
               <td className="p-4 capitalize">{s.estado}</td>
               {alAprobar && (

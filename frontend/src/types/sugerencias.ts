@@ -1,3 +1,4 @@
+import type { MotivoAsistencia } from './ficha'
 import type { TipoRutina } from './rutinas'
 
 export type EstadoSugerencia = 'pendiente' | 'aprobada' | 'rechazada'
@@ -25,5 +26,6 @@ export interface Sugerencia {
   contraindicaciones: string | null
   problemas_cardiacos: boolean
   lesiones: string | null
+  motivo_asistencia: MotivoAsistencia | null
   fecha_validacion: string | null
 }
