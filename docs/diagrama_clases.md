@@ -16,6 +16,7 @@ classDiagram
         +boolean problemasCardiacos
         +string lesiones
         +string observaciones
+        +string motivoAsistencia
         +date fechaRegistro
     }
     class Plan {

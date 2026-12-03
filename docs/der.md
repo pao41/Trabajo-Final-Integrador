@@ -32,6 +32,7 @@ erDiagram
         boolean problemas_cardiacos
         string lesiones
         string observaciones
+        string motivo_asistencia
         date fecha_registro
     }
     PLANES {

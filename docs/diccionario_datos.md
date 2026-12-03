@@ -23,6 +23,7 @@ Las restricciones de cada columna están definidas en [`/database/schema.sql`](.
 | problemas_cardiacos | BOOLEAN | Declaración de problemas cardíacos | NOT NULL, DEFAULT FALSE |
 | lesiones | TEXT | Lesiones declaradas | — |
 | observaciones | TEXT | Otras observaciones de salud | — |
+| motivo_asistencia | VARCHAR(30) | Motivo por el que el alumno asiste al gimnasio: bajar de peso, ganar masa muscular, salud general, recomendación médica, rehabilitación, competición u otro | CHECK (valores permitidos) |
 | fecha_registro | DATE | Fecha de carga de la ficha | NOT NULL, DEFAULT hoy |
 
 ## Tabla: planes
