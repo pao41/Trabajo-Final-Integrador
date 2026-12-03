@@ -29,7 +29,12 @@ def test_el_asistente_sugiere_solo_rutinas_compatibles_con_la_ficha(
     cargar(entrenador, "Caminata suave", "Problemas cardíacos")
     cargar(entrenador, "Sentadillas asistidas", "Lesión de rodilla")
     cargar(entrenador, "Respiración profunda")
-    alumno = alumno_con_ficha(admin, problemas_cardiacos=True, lesiones="Dolor de rodilla")
+    alumno = alumno_con_ficha(
+        admin,
+        problemas_cardiacos=True,
+        lesiones="Dolor de rodilla",
+        motivo_asistencia="salud_general",
+    )
     cliente, _ = entrar(alumno["dni"], alumno["codigo_acceso"])
 
     respuesta = cliente.post("/sugerencias")
@@ -38,6 +43,7 @@ def test_el_asistente_sugiere_solo_rutinas_compatibles_con_la_ficha(
     assert respuesta.status_code == 201
     assert [s["rutina_nombre"] for s in pendientes] == ["Respiración profunda"]
     assert pendientes[0]["alumno_nombre"] == "Ana Pérez"
+    assert pendientes[0]["motivo_asistencia"] == "salud_general"
 
 
 def test_no_se_sugiere_sin_ficha_sin_rutinas_compatibles_ni_con_otra_pendiente(
