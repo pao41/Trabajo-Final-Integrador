@@ -87,13 +87,13 @@ JOIN alumnos a ON a.dni = d.dni
 JOIN inscripciones i ON i.alumno_id = a.id;
 
 -- Fichas de salud
-INSERT INTO ficha_salud (alumno_id, problemas_cardiacos, lesiones, observaciones)
-SELECT a.id, f.cardiacos, f.lesiones, f.observaciones
+INSERT INTO ficha_salud (alumno_id, problemas_cardiacos, lesiones, observaciones, motivo_asistencia)
+SELECT a.id, f.cardiacos, f.lesiones, f.observaciones, f.motivo
 FROM (VALUES
-    ('30111222', FALSE, 'rodilla', 'Entrena por la mañana'),
-    ('31222333', TRUE, NULL, 'Controles médicos al día'),
-    ('32333444', FALSE, NULL, NULL)
-) AS f(dni, cardiacos, lesiones, observaciones)
+    ('30111222', FALSE, 'rodilla', 'Entrena por la mañana', 'bajar_de_peso'),
+    ('31222333', TRUE, NULL, 'Controles médicos al día', 'recomendacion_medica'),
+    ('32333444', FALSE, NULL, NULL, 'ganar_masa_muscular')
+) AS f(dni, cardiacos, lesiones, observaciones, motivo)
 JOIN alumnos a ON a.dni = f.dni;
 
 -- Metas semanales
