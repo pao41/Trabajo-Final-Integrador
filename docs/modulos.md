@@ -12,7 +12,7 @@ En este documento detallan los módulos funcionales del sistema
 - Alta, edición y baja lógica de alumnos (nombre, DNI, contacto).
 - Generación del código de acceso al dar de alta y regeneración ante pérdida (el código se muestra una única vez).
 - Configuración de la meta semanal de asistencias de cada alumno.
-- Registro de ficha de salud (problemas cardíacos, lesiones, observaciones).
+- Registro de ficha de salud (problemas cardíacos, lesiones, observaciones, motivo de asistencia).
 - Listado general de alumnos con filtro por estado (activo / por vencer / vencido).
 
 ---

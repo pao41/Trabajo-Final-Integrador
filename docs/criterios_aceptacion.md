@@ -5,7 +5,7 @@ Precondición, acción disparadora y resultado esperado para cada Requerimiento 
 | # | Precondición | Acción | Resultado esperado |
 |---|---|---|---|
 | RF01 | No existe un alumno con ese DNI (RN13). | El administrador completa el alta con DNI, nombre y contacto. | El alumno queda registrado y activo; el sistema genera un código de acceso y lo muestra una única vez (RN37). |
-| RF02 | El alumno está registrado. | El administrador carga los datos de salud declarados. | La ficha de salud queda asociada al alumno y disponible para el Asistente de IA. |
+| RF02 | El alumno está registrado. | El administrador carga los datos de salud declarados y el motivo de asistencia. | La ficha de salud queda asociada al alumno y disponible para el Asistente de IA. |
 | RF03 | El usuario tiene perfil administrador. | El administrador crea, edita o elimina un plan (nombre, duración, precio, tipo y, si es por clases, cantidad de clases). | El plan queda disponible para asignar en una inscripción. Un plan por clases sin cantidad de clases es rechazado (RN29). Solo se elimina un plan sin inscripciones (RN47). |
 | RF04 | El alumno y el plan existen. | El administrador inscribe al alumno en un plan. | Se crea la inscripción con fecha de vencimiento calculada automáticamente; si el plan es por clases, el saldo inicia en la cantidad de clases del plan (RN30). |
 | RF05 | Existe una inscripción. | El sistema evalúa la fecha actual contra el vencimiento. | El estado pasa a `activo`, `por_vencer` o `vencido`. |

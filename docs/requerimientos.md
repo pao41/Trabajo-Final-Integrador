@@ -12,7 +12,7 @@ El sistema se organiza en dos paneles diferenciados, según el actor que los uti
 | # | Requerimiento |
 |---|---|
 | RF01 | El sistema debe permitir registrar, editar y dar de baja (lógica) alumnos (nombre, DNI, contacto), generando un código de acceso para el Panel del Alumno. |
-| RF02 | El sistema debe permitir registrar la ficha de salud básica de cada alumno (problemas cardíacos, lesiones, observaciones). |
+| RF02 | El sistema debe permitir registrar la ficha de salud básica de cada alumno (problemas cardíacos, lesiones, observaciones) y el motivo por el que asiste al gimnasio. |
 | RF03 | El sistema debe permitir crear, editar y eliminar planes (nombre, duración, precio y tipo: por tiempo o por clases; en los planes por clases, también la cantidad de clases incluidas). Solo se eliminan los planes que nunca tuvieron inscripciones. |
 | RF04 | El sistema debe permitir inscribir a un alumno en un plan, calculando automáticamente la fecha de vencimiento. |
 | RF05 | El sistema debe actualizar automáticamente el estado de cada inscripción (activo / por vencer / vencido) según la fecha actual. |
