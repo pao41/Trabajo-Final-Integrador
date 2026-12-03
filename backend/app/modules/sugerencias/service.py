@@ -104,5 +104,6 @@ class AsistenteService:
             contraindicaciones=rutina.contraindicaciones,
             problemas_cardiacos=ficha.problemas_cardiacos if ficha else False,
             lesiones=ficha.lesiones if ficha else None,
+            motivo_asistencia=ficha.motivo_asistencia if ficha else None,
             fecha_validacion=sugerencia.fecha_validacion,
         )

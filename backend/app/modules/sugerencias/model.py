@@ -38,6 +38,7 @@ class SugerenciaPublic(SQLModel):
     contraindicaciones: str | None
     problemas_cardiacos: bool
     lesiones: str | None
+    motivo_asistencia: str | None
     fecha_validacion: date | None
 
 
