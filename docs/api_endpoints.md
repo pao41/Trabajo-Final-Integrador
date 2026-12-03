@@ -73,7 +73,7 @@ El alumno entra con su DNI y su código de acceso, sin contraseña. Su sesión u
 
 ## Alumnos (módulo 1)
 
-Los alumnos no se eliminan: la baja es lógica y conserva todo su historial. Al darlos de alta el sistema genera su código de acceso, que se muestra una sola vez. La ficha de salud también la puede consultar, sin modificarla, el entrenador.
+Los alumnos no se eliminan: la baja es lógica y conserva todo su historial. Al darlos de alta el sistema genera su código de acceso, que se muestra una sola vez. La ficha de salud también la puede consultar, sin modificarla, el entrenador. Además de los datos de salud, la ficha incluye el motivo por el que el alumno asiste al gimnasio (por ejemplo, bajar de peso o competición), que el entrenador también ve junto a cada sugerencia.
 
 | Método y ruta | Descripción | Acceso | Estado |
 |---|---|---|---|

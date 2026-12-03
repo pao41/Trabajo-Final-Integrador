@@ -94,7 +94,7 @@ Se toman como marco los principios de la Ley 25.326 de Protección de Datos Pers
 
 - **Finalidad:** la ficha de salud se usa solo para filtrar rutinas seguras, no para otros fines.
 - **Consentimiento:** el alumno declara los datos de forma voluntaria al inscribirse.
-- **Minimización:** se piden solo los datos necesarios (condición cardíaca, lesiones, observaciones).
+- **Minimización:** se piden solo los datos necesarios (condición cardíaca, lesiones, observaciones y motivo de asistencia).
 - **Confidencialidad:** acceso limitado por perfil y comunicación cifrada con HTTPS.
 - **Registros sin datos sensibles:** el log del backend no incluye contraseñas, códigos de acceso ni datos de salud.
 - **Servicio de IA externo:** al usar el asistente, el backend envía a Gemini solo las condiciones de salud declaradas, cómo se siente el alumno, el tipo de rutina y las rutinas candidatas; nunca nombre, DNI ni contacto (RN43). La clave de la IA se guarda como variable de entorno, fuera del código y de GitHub.
