@@ -3,7 +3,12 @@ from fastapi.testclient import TestClient
 from app.core.uow import UnitOfWork
 from app.main import app
 
-FICHA = {"problemas_cardiacos": True, "lesiones": "Rodilla derecha", "observaciones": None}
+FICHA = {
+    "problemas_cardiacos": True,
+    "lesiones": "Rodilla derecha",
+    "observaciones": None,
+    "motivo_asistencia": "bajar_de_peso",
+}
 
 
 def nuevo_alumno(admin):
@@ -41,7 +46,13 @@ def test_se_guarda_y_se_consulta_la_ficha(admin):
     ficha = admin.get(f"/alumnos/{alumno_id}/ficha-salud").json()
     assert ficha["problemas_cardiacos"] is True
     assert ficha["lesiones"] == "Rodilla derecha"
+    assert ficha["motivo_asistencia"] == "bajar_de_peso"
     assert ficha["fecha_registro"] is not None
+    # Un motivo que no está entre las opciones se rechaza
+    invalida = admin.put(
+        f"/alumnos/{alumno_id}/ficha-salud", json={**FICHA, "motivo_asistencia": "x"}
+    )
+    assert invalida.status_code == 422
 
 
 def test_guardar_dos_veces_modifica_la_misma_ficha(admin):
