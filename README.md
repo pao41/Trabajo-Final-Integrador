@@ -141,6 +141,9 @@ La arquitectura del proyecto sigue un esquema cliente-servidor de tres capas (fr
 * **Pagos:** el registro es informativo; el sistema no incluye pasarela de pago ni pagos parciales.
 * **Plan gratuito:** el backend se suspende tras un tiempo sin uso y la primera consulta posterior tarda unos segundos.
 * **Operaciones simultáneas:** el sistema no bloquea los registros; dos ingresos del mismo alumno en el mismo instante podrían registrarse ambos. El bloqueo se contempla como mejora futura.
+* **Bloqueo por intentos fallidos:** el contador se guarda en la memoria del backend, por lo que se reinicia si el servicio se reinicia.
+* **Cifrado de datos en reposo:** depende del servicio de alojamiento de la base de datos.
+* **Autenticación adicional:** no incluye doble factor ni recuperación de contraseña por correo; el administrador restablece las credenciales.
 
 ### Documentación
 
