@@ -15,7 +15,7 @@
 |---|---|
 | Sistema desplegado | https://sistemagym-mu.vercel.app/ |
 | Documentación de la API | https://trabajo-final-integrador-q2nv.onrender.com/docs |
-| Informe final (PDF) | [informe/](./informe/) |
+| Informe final (PDF) | [informe/Informe_Final.pdf](./informe/Informe_Final.pdf) |
 | Video de presentación | A completar |
 | Guía de despliegue | [docs/despliegue.md](./docs/despliegue.md) |
 
