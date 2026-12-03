@@ -34,6 +34,7 @@ class FichaMetaService:
         ficha.problemas_cardiacos = datos.problemas_cardiacos
         ficha.lesiones = datos.lesiones
         ficha.observaciones = datos.observaciones
+        ficha.motivo_asistencia = datos.motivo_asistencia
         return FichaSaludPublic.model_validate(self.uow.fichas_salud.update(ficha))
 
     def obtener_meta(self, alumno_id: int) -> MetaPublic:
