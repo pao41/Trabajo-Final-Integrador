@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 import { guardarFicha, obtenerFicha } from '../api/ficha'
-import type { FichaSalud } from '../types/ficha'
+import { MOTIVOS_ASISTENCIA, type FichaSalud, type MotivoAsistencia } from '../types/ficha'
 import Campo from './Campo'
 import MensajeError from './MensajeError'
 import TarjetaSeccion from './TarjetaSeccion'
@@ -33,6 +33,20 @@ function FormularioFicha({ alumnoId, ficha }: { alumnoId: number; ficha: FichaSa
 
   return (
     <form onSubmit={(e) => { e.preventDefault(); guardar.mutate() }} className="flex flex-col gap-4">
+      <label className="flex flex-col gap-2 font-bold">
+        Motivo de asistencia
+        <select
+          className="campo"
+          value={datos.motivo_asistencia ?? ''}
+          onChange={(e) =>
+            setDatos({ ...datos, motivo_asistencia: (e.target.value || null) as MotivoAsistencia | null })}
+        >
+          <option value="">Sin indicar</option>
+          {MOTIVOS_ASISTENCIA.map((m) => (
+            <option key={m.valor} value={m.valor}>{m.texto}</option>
+          ))}
+        </select>
+      </label>
       <label className="flex items-center gap-3 font-bold">
         <input
           type="checkbox"
