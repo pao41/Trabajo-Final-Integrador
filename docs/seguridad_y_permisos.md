@@ -106,4 +106,5 @@ Se toman como marco los principios de la Ley 25.326 de Protección de Datos Pers
 - El cifrado de los datos en reposo depende del proveedor de hosting de la base de datos.
 - La recuperación de contraseña autoservicio y las notificaciones por email quedan como mejora futura.
 - El bloqueo por intentos fallidos (RN38) y el registro de acciones sensibles (RN40) están implementados en el backend.
+- No hay control de concurrencia explícito: dos solicitudes simultáneas sobre el mismo registro, como dos ingresos del mismo alumno en el mismo instante, podrían registrarse ambas (ver [integridad de datos](./integridad_datos.md)).
 - El contador de intentos fallidos se guarda en la memoria de cada instancia del backend. El despliegue usa una sola instancia; con más de una, el contador debería compartirse entre ellas.

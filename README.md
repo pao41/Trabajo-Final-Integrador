@@ -140,6 +140,7 @@ La arquitectura del proyecto sigue un esquema cliente-servidor de tres capas (fr
 * **Rutinas ya aprobadas:** si el alumno actualiza su ficha de salud, las rutinas aprobadas con anterioridad no se vuelven a evaluar.
 * **Pagos:** el registro es informativo; el sistema no incluye pasarela de pago ni pagos parciales.
 * **Plan gratuito:** el backend se suspende tras un tiempo sin uso y la primera consulta posterior tarda unos segundos.
+* **Operaciones simultáneas:** el sistema no bloquea los registros; dos ingresos del mismo alumno en el mismo instante podrían registrarse ambos. El bloqueo se contempla como mejora futura.
 
 ### Documentación
 
