@@ -1,4 +1,5 @@
 from datetime import date
+from typing import Literal
 
 from sqlmodel import Field, SQLModel
 
@@ -54,6 +55,7 @@ class FichaSalud(SQLModel, table=True):
     problemas_cardiacos: bool = False
     lesiones: str | None = None
     observaciones: str | None = None
+    motivo_asistencia: str | None = None
     fecha_registro: date = Field(default_factory=today_ar)
 
 
@@ -62,6 +64,18 @@ class FichaSaludDatos(SQLModel):
     problemas_cardiacos: bool = False
     lesiones: str | None = Field(default=None, max_length=500)
     observaciones: str | None = Field(default=None, max_length=500)
+    motivo_asistencia: (
+        Literal[
+            "bajar_de_peso",
+            "ganar_masa_muscular",
+            "salud_general",
+            "recomendacion_medica",
+            "rehabilitacion",
+            "competicion",
+            "otro",
+        ]
+        | None
+    ) = None
 
 
 # Ficha que se devuelve; sin fecha si todavía no se cargó
