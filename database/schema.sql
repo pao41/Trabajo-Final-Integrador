@@ -18,6 +18,10 @@ CREATE TABLE ficha_salud (
     problemas_cardiacos BOOLEAN NOT NULL DEFAULT FALSE,
     lesiones            TEXT,
     observaciones       TEXT,
+    motivo_asistencia   VARCHAR(30)
+                         CHECK (motivo_asistencia IN ('bajar_de_peso', 'ganar_masa_muscular',
+                             'salud_general', 'recomendacion_medica', 'rehabilitacion',
+                             'competicion', 'otro')),
     fecha_registro      DATE NOT NULL DEFAULT CURRENT_DATE
 );
 
